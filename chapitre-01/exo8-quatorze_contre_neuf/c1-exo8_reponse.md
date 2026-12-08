@@ -2,3 +2,5 @@ Les quartorze chapitres qui leur sont commun traitent de la scene de la scene, d
 
 Du chapitre 1 à 9 ils sont distinct
 De 10 à 23 les implémentqtions sont les memes
+
+je ne vois pas PLAN.md
