@@ -22,6 +22,6 @@ ligne retiree : links<br>
 ║ clang++: error: linker command failed with exit code 1 (use -v to see invocation)            ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
 ✗ Link failed: Build\Bin\Debug-Windows\Essai\Essai.exe <br>       
-outils : rien (pas d'erreur)    
+
 ```
                         
