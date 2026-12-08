@@ -14,9 +14,14 @@ outils : Linker<br>
 
 
 ligne retiree : links<br>
-message obtenu : ℹ Found 1 source file(s) ✓ All files up to date <br>
-    ✓ Built: Build\Bin\Debug-indows\Essai\Essai.exe <br>       
-outils : rien (pas d'erreur)      
-
+║                                Compilation Error: Link Failed                                ║
+╠══════════════════════════════════════════════════════════════════════════════════════════════╣
+║ C:/msys64/ucrt64/bin/ld: D:\ani-4077\Build\Obj\Debug-Windows\Essai\src_Essai_main.obj: in    ║
+║ function `main':                                                                             ║
+║ D:\ani-4077\src\Essai/main.cpp:10:(.text+0x1e): undefined reference to `MonUtil::Afficher()' ║
+║ clang++: error: linker command failed with exit code 1 (use -v to see invocation)            ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════╝
+✗ Link failed: Build\Bin\Debug-Windows\Essai\Essai.exe <br>       
+outils : rien (pas d'erreur)    
 ```
                         
