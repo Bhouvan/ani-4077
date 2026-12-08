@@ -1,1 +1,1 @@
-Je cromprend 10 méthode le reste est flou pour moi
+Je cromprend 30 méthodes, 45 sont non comprises et je crois comprendre 15.
