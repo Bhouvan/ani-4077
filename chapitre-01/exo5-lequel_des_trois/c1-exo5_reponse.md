@@ -1,9 +1,10 @@
-une ombre porter transforme despoint et color des des pixel
+L'ombre portée : elle choisit des pixels (le test de profondeur détermine quels fragments sont masqués par la lumière et lesquels ne le sont pas).
 
-une refraction de la lumiere dans l'eau choisit pixel et les colore des pixels
+Le reflet dans une flaque : il transforme des points (la géométrie de la scène est transformée et projetée par la matrice miroir du plan d'eau avant d'être rendue).
 
-une herbe qui ondule transforme des pixel
+Le flou de mouvement : il choisit des pixels (on détermine quels échantillons de l'image doivent être pris le long du trajet pour créer le flou).
 
-un tir dans forme des pixels
+Le contour autour d'un personnage : il choisit des pixels (l'algorithme compare la profondeur ou les normales des pixels voisins pour décider lesquels font partie du contour).
 
-une vfx (feu par exemple): transforme des pixels et colore des pixels
+L'herbe qui ondule : elle transforme des points (les sommets des brins sont déplacés physiquement par le vent dans le vertex shader avant d'être projetés).
+

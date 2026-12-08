@@ -1,0 +1,12 @@
+Ce que j'attends de ma propre couche d'abstraction (avant d'avoir écrit une ligne d'OpenGL)
+
+Ce qu'elle saura faire :
+J'attends de ma couche d'abstraction qu'elle me cache la complexité d'OpenGL tout en me laissant un contrôle total sur ma scène 3D. Concrètement, elle saura créer, compiler et lier mes shaders sans que j'aie à gérer manuellement les états globaux. Elle saura prendre mes données brutes (des sommets avec leurs positions, normales et coordonnées de texture) et les envoyer proprement dans des buffers sur le GPU. Elle saura gérer le cycle de vie de mes textures et de mes framebuffers. Enfin, elle saura encapsuler une passe de rendu complète : lui donner un maillage, un matériau et une caméra, et dessiner le tout avec le bon pipeline, sans que j'aie à me soucier de l'ordre exact des appels glBind ou glEnable.
+
+Ce qu'elle ignorera :
+Elle ignorera volontairement les détails spécifiques au matériel et au système d'exploitation. Elle ne saura pas comment OpenGL est chargé dynamiquement sur Windows ou sur Linux (elle considérera que les fonctions sont disponibles). Elle ignorera les spécificités des différents types de mémoire GPU (elle fera confiance à OpenGL pour placer mes buffers au bon endroit). Elle ignorera aussi les notions avancées de synchronisation GPU/CPU qui n'existent pas encore dans mon modèle mental à ce stade (comme les barrières de mémoire explicites ou les sémaphores). Elle ignorera les extensions propriétaires (celles de NVIDIA ou d'AMD) et se limitera au cœur du standard.
+
+Ce qu'elle refusera :
+Elle refusera catégoriquement de me laisser manipuler directement l'état global d'OpenGL sans passer par elle. Si je veux changer un état (comme le test de profondeur ou le mode de mélange), je devrai lui fournir un objet de pipeline ou d'état préconfiguré, et non faire un glEnable sauvage dans mon code de jeu. Elle refusera également de gérer les erreurs à ma place en silence : si je lui donne un shader qui ne compile pas ou une taille de buffer incohérente, elle devra me le signaler de manière explicite (par un log ou une exception), pas me laisser dessiner un écran noir sans explication. Enfin, elle refusera de devenir une usine à gaz : je ne veux pas qu'elle essaie de gérer l'UI, le son ou le réseau. Elle restera strictement cantonnée à sa tâche : parler au GPU pour afficher des pixels.
+
+08/12/2026
