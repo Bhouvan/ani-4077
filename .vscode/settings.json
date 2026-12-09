@@ -1,0 +1,21 @@
+{
+    "files.associations": {
+        "*.jenga": "python"
+    },
+    "python.analysis.include": [
+        "***.py",
+        "**/*.jenga",
+        "**/*.py"
+    ],
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportWildcardImportFromLibrary": "none",
+        "reportMissingImports": "warning",
+        "reportUndefinedVariable": "warning"
+    },
+    "python.analysis.extraPaths": [
+        "C:/Users/DESKTOP-G4VR92/Jenga",
+        ".jenga-typings",
+        "D:/ani-4077/Jenga"
+    ],
+    "_jengaIdeConfigVersion": "d39ffe27a291a15c"
+}

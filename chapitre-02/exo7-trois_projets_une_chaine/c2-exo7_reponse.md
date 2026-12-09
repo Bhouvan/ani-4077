@@ -9,5 +9,7 @@
    `MonUtil::Afficher()'                                                                        ║
     clang++: error: linker command failed with exit code 1 (use -v to see invocation) 
 
+    J'ai du nommer MonUtil dans links de Essai parce que les dépendances ne se propagent pas à l'éditeur de liens.
 => Rien ne se passe quand j'inverse l'ordre au niveau de links sous windows
+=>
 ```

@@ -1,0 +1,53 @@
+# ==========================================
+# 1. Fichiers de compilation (C++)
+# ==========================================
+/Build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.obj
+*.o
+*.lo
+*.slo
+
+# ==========================================
+# 2. Fichiers générés par PreMake/Jenga
+# ==========================================
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+Makefile
+*.make
+
+# ==========================================
+# 3. Environnements Python & Caches
+# ==========================================
+My_venv/
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ==========================================
+# 4. IDE & OS
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
