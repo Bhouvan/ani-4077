@@ -236,8 +236,15 @@ rhideps sur ma machine vaut  :
 ╚══════════════════════════════════════════════════════════════════╝
 
 La valeur de rhiDeps sur ma machine est ['NKMath', 'NKTime', 'NKLogger', 'NKEvent', 'NKWindow', 'NKContainers', 'NKMemory', 'NKCore', 'NKPlatform', 'NKThreading', 'NKFileSystem', 'NKSL', 'NKGlad', 'NKGLSlang', 'NKSPIRVCross']
+
+
 [NKCode] ATTENTION : aucun wheel Jenga trouve (dist/*.whl) -> le paquet n'aura PAS de Jenga embarque, et les boutons Construire/Executer seront inoperants. Produisez-le avec ./cri.sh dans le depot Jenga.
 ========================== Jenga Workspace: Nkentseu ===========================
+
+
+voici la valeur de rhideps :
+
+rhideps: ['NKMath', 'NKTime', 'NKLogger', 'NKEvent', 'NKWindow', 'NKContainers', 'NKMemory', 'NKCore', 'NKPlatform', 'NKThreading', 'NKFileSystem', 'NKSL', 'NKGlad', 'NKGLSlang', 'NKSPIRVCross']
     .....
     .....
 ```
