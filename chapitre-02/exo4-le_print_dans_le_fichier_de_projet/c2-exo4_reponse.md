@@ -183,36 +183,62 @@ with project("NKRHI"):
         f"NKRENDERER_USE_NKGLAD={1 if USE_NKGLAD else 0}",
         f"NKENTSEU_ENABLE_VULKAN_BACKEND={1 if WANT_VULKAN else 0}",
     ]
-    print("La valeur de rhiDeps sur ma machine est", rhiDeps)
+    .....
+    .....
+    with filter("(system:Linux || system:macOS || (system:Windows && !options:windows-runtime=uwp && !system:XboxSeries && !system:XboxOne)) && !system:Android && !system:iOS && !system:Web"):
+        with test():
+            testfiles(["tests/**.cpp"])
+            _TEST_LINKS = ["NKRHI", "NKWindow", "NKTime"]
+            if USE_NKGLAD:
+                _TEST_LINKS.append("NKGlad")
+            links(_TEST_LINKS)
+            with filter("system:Linux && options:linux-backend=wayland"):
+                defines(WAYLAND_DEFINES)
+                links(WAYLAND_TEST_LINKS)
+            with filter("system:Linux && options:linux-backend=xcb"):
+                defines(["NKENTSEU_FORCE_WINDOWING_XCB_ONLY"])
+                links(["pthread", "xcb", "xcb-image", "xcb-icccm", "xcb-randr", "xcb-xfixes", "X11-xcb", "xkbcommon", "xkbcommon-x11", "Xext"])
+            with filter("system:Linux && options:linux-backend=xlib || system:Linux && !options:linux-backend && !options:headless"):
+                defines(["NKENTSEU_FORCE_WINDOWING_XLIB_ONLY"])
+                links(["pthread", "X11", "Xext"])
+            with filter("system:Windows && !options:windows-runtime=uwp && !system:XboxSeries && !system:XboxOne"):
+                if VULKAN_LIB:
+                    libdirs([VULKAN_LIB])
+                _WIN_TEST_LINKS = [
+                    "user32", "gdi32", "opengl32", "dwmapi", "shell32",
+                    "d3d11", "d3d12", "dxgi", "dxguid", "d3dcompiler",
+                    "uuid", "ole32",
+                ]
+                if WANT_VULKAN:
+                    _WIN_TEST_LINKS.append("vulkan-1")
+                if USE_NKGLSLANG:    _WIN_TEST_LINKS.append("NKGLSlang")
+                if USE_NKSPIRVCROSS: _WIN_TEST_LINKS.append("NKSPIRVCross")
+                links(_WIN_TEST_LINKS)
+# le print qui me donne la valeur du rhiDeps
+print("La valeur de rhiDeps sur ma machine est", rhiDeps)  (ajouter a la derniere ligne du code)
+ 
+
 
 rhideps sur ma machine vaut  :
 
     jenga info                                                  
-                                            
-    ╔══════════════════════════════════════════════════════════════════╗                 
-    ║                                                                  ║
-    ║                ██╗███████╗███╗   ██╗ ██████╗  █████╗             ║
-    ║                ██║██╔════╝████╗  ██║██╔════╝ ██╔══██╗            ║
-    ║                ██║█████╗  ██╔██╗ ██║██║  ███╗███████║            ║
-    ║           ██   ██║██╔══╝  ██║╚██╗██║██║   ██║██╔══██║            ║
-    ║           ╚█████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║            ║
-    ║            ╚════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝            ║
-    ║                                                                  ║
-    ║             Multi-platform C/C++ Build System v2.8.0             ║
-    ║                                                                  ║
-    ╚══════════════════════════════════════════════════════════════════╝
+     
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║                ██╗███████╗███╗   ██╗ ██████╗  █████╗             ║
+║                ██║██╔════╝████╗  ██║██╔════╝ ██╔══██╗            ║
+║                ██║█████╗  ██╔██╗ ██║██║  ███╗███████║            ║
+║           ██   ██║██╔══╝  ██║╚██╗██║██║   ██║██╔══██║            ║
+║           ╚█████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║            ║
+║            ╚════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝            ║
+║                                                                  ║
+║             Multi-platform C/C++ Build System v2.8.0             ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
 
-    La valeur de rhiDeps sur ma machine est ['NKMath', 'NKTime', 'NKLogger', 'NKEvent', 'NKWindow', 'NKContainers', 'NKMemory', 'NKCore', 'NKPlatform', 'NKThreading', 'NKFileSystem', 'NKSL']
-    [NKCode] ATTENTION : aucun wheel Jenga trouve (dist/*.whl) -> le paquet n'aura PAS de Jenga embarque, et les boutons Construire/Executer seront inoperants. Produisez-le avec ./cri.sh dans le depot Jenga.
-    ========================== Jenga Workspace: Nkentseu ===========================
-
-    Location: D:\Nkentseu
-    Entry file: D:\Nkentseu\Nkentseu.jenga
-    Configurations: Debug, Release
-    Platforms: Windows
-    Target OSes: Windows, Linux, macOS, Android, iOS, Web, HarmonyOS, XboxSeries, XboxOne
-    Target Architectures: x86_64, arm64, wasm32
-    Start project: Sandbox
+La valeur de rhiDeps sur ma machine est ['NKMath', 'NKTime', 'NKLogger', 'NKEvent', 'NKWindow', 'NKContainers', 'NKMemory', 'NKCore', 'NKPlatform', 'NKThreading', 'NKFileSystem', 'NKSL', 'NKGlad', 'NKGLSlang', 'NKSPIRVCross']
+[NKCode] ATTENTION : aucun wheel Jenga trouve (dist/*.whl) -> le paquet n'aura PAS de Jenga embarque, et les boutons Construire/Executer seront inoperants. Produisez-le avec ./cri.sh dans le depot Jenga.
+========================== Jenga Workspace: Nkentseu ===========================
     .....
     .....
 ```
