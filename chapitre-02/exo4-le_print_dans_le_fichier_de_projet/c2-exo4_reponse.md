@@ -142,7 +142,6 @@ voici la sortie:
 
 
 
-j'ai ajoute ce print a la 40 lignes de NKRHI.jenga comme on peut le voir ici
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
