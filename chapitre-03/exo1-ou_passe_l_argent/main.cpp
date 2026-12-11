@@ -1,77 +1,69 @@
 #include <iostream>
-#include <fstream>
 #include <sstream>
 #include <string>
 #include <vector>
 #include <algorithm>
 
-struct Donnee 
-{
+struct Donnee {
     std::string platform;
     int numligne;
 };
-int main()
-{
 
-    int N;
-    int somme = 0;
-    int moitie_temp;
-    int somme_temp =0;
-    int sup_moitie = 0;
-    std::string commonstr = "Common";
-    int commondigit = 0;
-    std::ifstream fichier("chapitre-03/exo1-ou_passe_l_argent/mission5.md");
-    if (!fichier) return 1;
-
+int main() {
     std::string ligne;
-    std::vector<Donnee> donnees;
-    std::vector<int> vect_ligne;
-    bool entry = true;
+    if (!std::getline(std::cin, ligne)) return 0;
 
-    while(std::getline(fichier,ligne))
-    {
+    int N = 0;
+    std::istringstream entete(ligne);
+    entete >> N;
+
+    std::vector<Donnee> donnees;
+    std::vector<int> tailles;
+    int total = 0;
+    int common = 0;
+    bool has_common = false;
+
+    for (int i = 0; i < N; i++) {
+        if (!std::getline(std::cin, ligne)) break;
         std::istringstream flux(ligne);
         Donnee d;
-        if (entry)
-        {
-            if (flux >> N)entry = !entry; ;
-            
-        }else
-        {
-            if(flux >> d.platform >> d.numligne)
-                {
-                    if (commonstr == d.platform)
-                    {
-                        commondigit = d.numligne;
-                    }
-                    
-                    donnees.push_back(d);
-                    vect_ligne.push_back(d.numligne);
-                    somme += d.numligne;
-                }
-        }
-           
-    }
-    moitie_temp = somme/2;
-    std::sort(vect_ligne.begin(),vect_ligne.end(),std::greater<int>());
-    std::cout << N << std::endl;
-    for (size_t i = 0; i < donnees.size(); i++)
-    {
-        std::cout << donnees[i].platform <<" "<<donnees[i].numligne<<" " << int(donnees[i].numligne * 1000/somme) <<std::endl;  
-        somme_temp = vect_ligne[i] + somme_temp;
-        if (somme_temp < moitie_temp)
-        {
-            sup_moitie++;
+        if (flux >> d.platform >> d.numligne) {
+            donnees.push_back(d);
+            tailles.push_back(d.numligne);
+            total += d.numligne;
+            if (d.platform == "Common") {
+                common = d.numligne;
+                has_common = true;
+            }
         }
     }
 
-    std::cout << "TOTAL" << "\t" << somme << std::endl;
-    if (commondigit==0)
-    {
-        std::cout << "RAPPORT" << "\t"<< 0 << std::endl;
-    }else{
-        std::cout << "RAPPORT" << "\t" << (somme-commondigit)*100/commondigit << "\t" << "centiemmes" << std::endl;
+    // Affichage par dossier
+    for (const auto& d : donnees) {
+        int part = (total == 0) ? 0 : (d.numligne * 1000 / total);
+        std::cout << d.platform << ' ' << d.numligne << ' ' << part << '\n';
     }
-   
-    std::cout << "MOITIE" << "\t" << sup_moitie << std::endl;   
+
+    std::cout << "TOTAL " << total << '\n';
+
+    int rapport = 0;
+    if (has_common && common != 0) {
+        rapport = (total - common) * 100 / common;
+    }
+    std::cout << "RAPPORT " << rapport << '\n';
+
+    int moitie = 0;
+    if (total > 0) {
+        std::sort(tailles.begin(), tailles.end(), std::greater<int>());
+        int cible = total / 2;
+        int cumul = 0;
+        for (int t : tailles) {
+            cumul += t;
+            moitie++;
+            if (cumul >= cible) break;
+        }
+    }
+    std::cout << "MOITIE " << moitie << '\n';
+
+    return 0;
 }
