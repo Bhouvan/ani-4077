@@ -1,0 +1,10 @@
+9
+Linux 415
+Common 59
+Noop 538
+UIKit 1351
+UWP 523
+Win32 3424
+XBox 802
+XCB 2373
+XLib 2128

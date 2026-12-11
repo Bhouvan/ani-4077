@@ -1,0 +1,10 @@
+6
+Wayland 5894 382
+Win32 3384 219
+Android 2841 184
+Emscripten 2424 157
+Xbox 802 52
+Common 59 3
+TOTAL   15404
+RAPPORT 26008
+MOITIE  1

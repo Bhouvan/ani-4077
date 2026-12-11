@@ -19,8 +19,8 @@ int main()
     int somme_temp =0;
     int sup_moitie = 0;
     std::string commonstr = "Common";
-    int commondigit;
-    std::ifstream fichier("chapitre-03/exo1-ou_passe_l_argent/platform.md");
+    int commondigit = 0;
+    std::ifstream fichier("chapitre-03/exo1-ou_passe_l_argent/mission5.md");
     if (!fichier) return 1;
 
     std::string ligne;
@@ -54,7 +54,7 @@ int main()
     }
     moitie_temp = somme/2;
     std::sort(vect_ligne.begin(),vect_ligne.end(),std::greater<int>());
-
+    std::cout << N << std::endl;
     for (size_t i = 0; i < donnees.size(); i++)
     {
         std::cout << donnees[i].platform <<" "<<donnees[i].numligne<<" " << int(donnees[i].numligne * 1000/somme) <<std::endl;  
@@ -64,7 +64,14 @@ int main()
             sup_moitie++;
         }
     }
+
     std::cout << "TOTAL" << "\t" << somme << std::endl;
-    std::cout << "RAPPORT" << "\t" << (somme-commondigit)*100/commondigit << "\t" << "centiemmes" << std::endl;
+    if (commondigit==0)
+    {
+        std::cout << "RAPPORT" << "\t"<< 0 << std::endl;
+    }else{
+        std::cout << "RAPPORT" << "\t" << (somme-commondigit)*100/commondigit << "\t" << "centiemmes" << std::endl;
+    }
+   
     std::cout << "MOITIE" << "\t" << sup_moitie << std::endl;   
 }
